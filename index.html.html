@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicFlow | Creative Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-teal: #00bfa5; 
+            --dark-teal: #00796b;
+            --bg-teal: #14a098;
+            --dash-text: #333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: var(--bg-teal);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Landing Page Background (log in.avif style) */
+        .container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: radial-gradient(circle at 20% 10%, #26c6da 0%, transparent 40%),
+                        radial-gradient(circle at 80% 90%, #00897b 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, #00acc1 0%, #006064 100%);
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 30px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .company-name { font-size: 1.8rem; font-weight: 600; color: white; letter-spacing: 1px; }
+
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav ul li a { text-decoration: none; color: white; font-size: 0.9rem; }
+
+        .main-content {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            padding: 0 80px;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .hero-text { color: white; max-width: 550px; }
+        .hero-text h1 { font-size: 5rem; font-weight: 800; line-height: 1; margin-bottom: 10px; }
+        .hero-text h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; }
+        .hero-text p { font-size: 0.85rem; line-height: 1.6; margin-bottom: 30px; opacity: 0.9; }
+
+        .btn-learn {
+            padding: 12px 35px;
+            border: 2px solid white;
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Login Card */
+        .auth-card {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 40px;
+            width: 420px;
+            justify-self: end;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            color: #333;
+        }
+
+        .auth-card h3 { font-size: 0.8rem; letter-spacing: 2px; color: #666; margin-bottom: 40px; text-transform: uppercase; }
+
+        .input-group { position: relative; margin-bottom: 25px; }
+        .input-group input {
+            width: 100%;
+            padding: 10px 10px 10px 10px;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-teal);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 20px;
+        }
+
+        /* --- DASHBOARD VIEW (Updated to White Background) --- */
+        #home-page {
+            position: fixed;
+            inset: 0;
+            background: white; /* Changed to White */
+            z-index: 100;
+            display: none;
+            padding: 50px 80px;
+            overflow-y: auto;
+            color: var(--dash-text);
+        }
+
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 20px;
+        }
+
+        .instrument-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .card { 
+            background: #f9f9f9; 
+            padding: 25px; 
+            border-radius: 15px; 
+            border: 1px solid #eee;
+            border-left: 6px solid var(--primary-teal);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { color: var(--primary-teal); margin-bottom: 10px; }
+        .card p { color: #666; font-size: 0.9rem; line-height: 1.6; }
+
+        .btn-logout {
+            background: white;
+            border: 1.5px solid var(--primary-teal);
+            color: var(--primary-teal);
+            padding: 8px 20px;
+            cursor: pointer;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="landing-page">
+        <header>
+            <div class="company-name">COMPANY NAME</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Service</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="hero-text">
+                <h1>Creative.</h1>
+                <h2>Landing Page Template Background</h2>
+                <p>Welcome to your premier studio portal. Access your tools, manage your instruments, and collaborate with creators globally.</p>
+                <a href="#" class="btn-learn">LEARN MORE</a>
+            </div>
+
+            <div class="auth-card">
+                <h3>YOUR COMPANY</h3>
+                
+                <div id="registration-ui" style="display: none;">
+                    <div class="input-group"><input type="text" id="reg-username" placeholder="CHOOSE USERNAME"></div>
+                    <div class="input-group"><input type="tel" id="reg-mobile" placeholder="MOBILE NUMBER"></div>
+                    <div id="otp-area" style="display: none;">
+                        <input type="text" id="otp-code" placeholder="ENTER CODE (5555)" style="border-bottom: 1px solid var(--primary-teal);">
+                    </div>
+                </div>
+
+                <div id="login-ui">
+                    <div class="input-group"><input type="text" id="login-username" placeholder="ENTER USERNAME"></div>
+                    <div class="input-group"><input type="password" id="login-password" placeholder="ENTER PASSWORD"></div>
+                </div>
+
+                <button class="btn-login" id="main-btn" onclick="processAuth()">LOGIN</button>
+                
+                <p style="margin-top: 20px; font-size: 0.75rem; color: #888; cursor: pointer;" onclick="toggleAuth()">
+                    <span id="toggle-link">New User? Register with Mobile</span>
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- DASHBOARD VIEW -->
+    <div id="home-page">
+        <div class="dash-header">
+            <h1 style="font-size: 2.5rem;">Hello, <span id="dash-user" style="color: var(--primary-teal);">User</span>!</h1>
+            <button class="btn-logout" onclick="location.reload()">LOGOUT</button>
+        </div>
+        <div class="instrument-grid">
+            <div class="card">
+                <h3>Electric Guitar</h3>
+                <p>Used for lead melodies and high-gain riffs in modern music production.</p>
+            </div>
+            <div class="card">
+                <h3>Grand Piano</h3>
+                <p>The core of harmonic arrangement and classical composition.</p>
+            </div>
+            <div class="card">
+                <h3>Saxophone</h3>
+                <p>An expressive woodwind staple for jazz, soul, and blues textures.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isRegister = false;
+        let otpSent = false;
+
+        function toggleAuth() {
+            isRegister = !isRegister;
+            otpSent = false;
+            document.getElementById('registration-ui').style.display = isRegister ? "block" : "none";
+            document.getElementById('login-ui').style.display = isRegister ? "none" : "block";
+            document.getElementById('main-btn').innerText = isRegister ? "SEND CODE" : "LOGIN";
+            document.getElementById('toggle-link').innerText = isRegister ? "Back to Login" : "New User? Register with Mobile";
+        }
+
+        function processAuth() {
+            if (isRegister) {
+                if (!otpSent) {
+                    otpSent = true;
+                    document.getElementById('otp-area').style.display = "block";
+                    document.getElementById('main-btn').innerText = "VERIFY & REGISTER";
+                    alert("Code 5555 sent to your mobile!");
+                } else {
+                    if (document.getElementById('otp-code').value === "5555") {
+                        const user = document.getElementById('reg-username').value;
+                        const pass = prompt("Set Password:");
+                        localStorage.setItem('m_user', user);
+                        localStorage.setItem('m_pass', pass);
+                        alert("Account verified and registered!");
+                        toggleAuth();
+                    } else { alert("Incorrect Code."); }
+                }
+            } else {
+                const u = document.getElementById('login-username').value;
+                const p = document.getElementById('login-password').value;
+                if (u === localStorage.getItem('m_user') && p === localStorage.getItem('m_pass')) {
+                    document.getElementById('dash-user').innerText = u;
+                    document.getElementById('landing-page').style.display = "none";
+                    document.getElementById('home-page').style.display = "block";
+                } else { alert("Invalid Credentials."); }
+            }
+        }
+
+        window.onload = () => {
+            const saved = localStorage.getItem('m_user');
+            if (saved) {
+                document.getElementById('login-username').value = saved;
+                document.getElementById('login-password').value = localStorage.getItem('m_pass');
+            }
+        };
+    </script>
+</body>
+</html>
